@@ -1,0 +1,15 @@
+# secrets: never committed
+.env
+.env.*
+
+# dependencies and caches
+node_modules/
+__pycache__/
+*.log
+.DS_Store
+
+# outputs: the CLI writes ./brandscrape/<domain> by default, the bench tools bench-out/
+/brandscrape/
+/bench-out/
+/out/
+/tmp/

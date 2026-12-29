@@ -1,0 +1,119 @@
+{
+  "name": "brandscrape",
+  "version": "0.2.1",
+  "description": "Turn any website URL into a brand guideline: colours, typography, spacing, buttons, logo, page structure, DESIGN.md and W3C design tokens. Measured in a real browser through Scrape.do; no AI model needed.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./probe": {
+      "types": "./types/probe-asset.d.ts",
+      "default": "./src/probe-asset.js"
+    },
+    "./runners": {
+      "types": "./types/runner/index.d.ts",
+      "default": "./src/runner/index.js"
+    },
+    "./score": {
+      "types": "./types/score/index.d.ts",
+      "default": "./src/score/index.js"
+    },
+    "./export": {
+      "types": "./types/export/index.d.ts",
+      "default": "./src/export/index.js"
+    },
+    "./schema/brand.json": "./schema/brand.schema.json",
+    "./schema/probe.json": "./schema/probe.schema.json",
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "probe": [
+        "./types/probe-asset.d.ts"
+      ],
+      "runners": [
+        "./types/runner/index.d.ts"
+      ],
+      "score": [
+        "./types/score/index.d.ts"
+      ],
+      "export": [
+        "./types/export/index.d.ts"
+      ]
+    }
+  },
+  "bin": {
+    "brandscrape": "./bin/brandscrape.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "types",
+    "schema",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "types": "tsc -p tsconfig.json",
+    "test:types": "npm run types && tsc -p test/types/tsconfig.json",
+    "check": "npm test && npm run test:types",
+    "eval": "node scripts/eval.js",
+    "bench:capture": "node bench/capture.mjs",
+    "bench:audit": "node bench/audit.mjs",
+    "bench:measure": "node bench/measure.mjs",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "brand",
+    "brand-guidelines",
+    "design-tokens",
+    "dtcg",
+    "design.md",
+    "style-guide",
+    "branding",
+    "colors",
+    "fonts",
+    "web-scraping",
+    "scrape.do"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scrape-do/brandscrape.git"
+  },
+  "homepage": "https://github.com/scrape-do/brandscrape#readme",
+  "bugs": {
+    "url": "https://github.com/scrape-do/brandscrape/issues"
+  },
+  "dependencies": {
+    "node-html-parser": "9.0.22"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.3.0",
+    "@types/node": "^20.19.43",
+    "ajv": "^8.20.0",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@anthropic-ai/sdk": "^1.3.0",
+    "zod": "^4.6.7"
+  },
+  "peerDependenciesMeta": {
+    "@anthropic-ai/sdk": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  }
+}

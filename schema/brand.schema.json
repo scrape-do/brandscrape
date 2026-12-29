@@ -1,0 +1,1569 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.scrape.do/brandscrape/brand/1.json",
+  "title": "brandscrape brand.json",
+  "description": "A website's brand guideline as measured by brandscrape: colours, typography, spacing, components, logo and page layout. Produced by score(probe). Contract v1: fields are only added within v1 (consumers must ignore unknown fields); a removal, rename or type change is v2. Objects are open (additionalProperties allowed) for that reason. Fields marked LOOSE in $comment are typed as open objects today and will be tightened in a later minor version.",
+  "type": "object",
+  "required": [
+    "url",
+    "brandName",
+    "colorScheme",
+    "monochrome",
+    "colors",
+    "shades",
+    "declaredBrandColors",
+    "palette",
+    "typography",
+    "spacing",
+    "radius",
+    "shadows",
+    "components",
+    "layout",
+    "logo",
+    "images",
+    "designTokens",
+    "tech",
+    "copy",
+    "evidence",
+    "confidence",
+    "personality",
+    "meta"
+  ],
+  "properties": {
+    "url": {
+      "type": "string",
+      "description": "The page that was measured (after redirects)."
+    },
+    "brandName": {
+      "type": "string"
+    },
+    "colorScheme": {
+      "enum": [
+        "light",
+        "dark"
+      ],
+      "description": "The canonical theme (light when the probe measured a light pass)."
+    },
+    "monochrome": {
+      "type": "boolean",
+      "description": "No real chromatic brand colour: primary is the main button, logo or darkest text colour."
+    },
+    "colors": {
+      "$ref": "#/$defs/colors"
+    },
+    "shades": {
+      "type": "object",
+      "required": [
+        "primary"
+      ],
+      "properties": {
+        "primary": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hex"
+          }
+        }
+      }
+    },
+    "themes": {
+      "type": "object",
+      "description": "Present only when the light and rendered themes differ: the colours of each.",
+      "additionalProperties": {
+        "$ref": "#/$defs/colors"
+      }
+    },
+    "declaredBrandColors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hex",
+          "var"
+        ],
+        "properties": {
+          "hex": {
+            "$ref": "#/$defs/hex"
+          },
+          "var": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "palette": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hex",
+          "weight",
+          "neutral"
+        ],
+        "properties": {
+          "hex": {
+            "$ref": "#/$defs/hex"
+          },
+          "weight": {
+            "type": "number"
+          },
+          "neutral": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "typography": {
+      "$ref": "#/$defs/typography"
+    },
+    "spacing": {
+      "type": "object",
+      "required": [
+        "baseUnit",
+        "scale"
+      ],
+      "properties": {
+        "baseUnit": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "radius": {
+      "type": "object",
+      "required": [
+        "scale",
+        "button",
+        "input"
+      ],
+      "properties": {
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "button": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "shadows": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "components": {
+      "type": "object",
+      "required": [
+        "buttonPrimary",
+        "buttonSecondary",
+        "input"
+      ],
+      "properties": {
+        "buttonPrimary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/button"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "buttonSecondary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/button"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "background",
+                "borderRadius",
+                "height",
+                "textColor"
+              ],
+              "properties": {
+                "background": {
+                  "type": "string"
+                },
+                "borderColor": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "borderRadius": {
+                  "type": "string"
+                },
+                "borderWidth": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "height": {
+                  "type": "string"
+                },
+                "textColor": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "layout": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/layout"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "null for static captures (no browser: no page structure)."
+    },
+    "logo": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/logo"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "images": {
+      "type": "object",
+      "required": [
+        "favicon",
+        "appleTouchIcon",
+        "ogImage",
+        "ldLogo"
+      ],
+      "properties": {
+        "favicon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "appleTouchIcon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ogImage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ldLogo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "designTokens": {
+      "type": "object",
+      "description": "CSS custom properties that hold a colour, flattened to hex over the background (at most 120).",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "tech": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "examples": [
+        [
+          "next",
+          "tailwind",
+          "generator: Webflow"
+        ]
+      ]
+    },
+    "copy": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "h1": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "h2": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ctas": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Human-readable reasons behind each colour choice, strongest first.",
+      "properties": {
+        "primary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "accent": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "required": [
+        "primary",
+        "logo"
+      ],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/unit"
+        },
+        "logo": {
+          "$ref": "#/$defs/unit"
+        }
+      }
+    },
+    "personality": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "$comment": "LOOSE: set only by the optional AI judge (tone, energy, audience, voice, source: 'model').",
+      "properties": {
+        "source": {
+          "const": "model"
+        }
+      }
+    },
+    "character": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "$comment": "Measured look of the brand: each axis is a threshold over a value brand.json already holds, and the value travels with the label. Deterministic; no model.",
+      "properties": {
+        "corners": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "label"
+          ],
+          "properties": {
+            "label": {
+              "enum": [
+                "square",
+                "soft",
+                "rounded",
+                "pill"
+              ]
+            },
+            "px": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "from": {
+              "enum": [
+                "buttonPrimary",
+                "input",
+                "radius.scale"
+              ]
+            }
+          }
+        },
+        "contrast": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "label"
+          ],
+          "properties": {
+            "label": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "ratio": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "color": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "label"
+          ],
+          "properties": {
+            "label": {
+              "enum": [
+                "neutral",
+                "muted",
+                "balanced",
+                "vivid"
+              ]
+            },
+            "chroma": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "hue": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "temperature": {
+              "enum": [
+                "warm",
+                "cool",
+                "neutral"
+              ]
+            }
+          }
+        },
+        "density": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "label"
+          ],
+          "properties": {
+            "label": {
+              "enum": [
+                "compact",
+                "balanced",
+                "airy"
+              ]
+            },
+            "sectionPadding": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "typeScale": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "label"
+          ],
+          "properties": {
+            "label": {
+              "enum": [
+                "restrained",
+                "moderate",
+                "dramatic"
+              ]
+            },
+            "ratio": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "from": {
+              "enum": [
+                "display",
+                "h1"
+              ]
+            }
+          }
+        },
+        "elevation": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "label"
+          ],
+          "properties": {
+            "label": {
+              "enum": [
+                "flat",
+                "subtle",
+                "layered"
+              ]
+            },
+            "shadows": {
+              "type": "integer"
+            },
+            "buttonShadow": {
+              "type": "boolean"
+            }
+          }
+        },
+        "typefaces": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "label"
+          ],
+          "properties": {
+            "label": {
+              "enum": [
+                "sans-serif",
+                "serif",
+                "serif headings",
+                "serif body",
+                "monospace"
+              ]
+            },
+            "heading": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "body": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sameFamily": {
+              "type": "boolean"
+            }
+          }
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "meta": {
+      "$ref": "#/$defs/meta"
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "hexOrNull": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/hex"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "colors": {
+      "type": "object",
+      "required": [
+        "primary",
+        "secondary",
+        "accent",
+        "background",
+        "surface",
+        "textPrimary",
+        "textSecondary",
+        "link",
+        "border",
+        "logo",
+        "action"
+      ],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/hex"
+        },
+        "secondary": {
+          "$ref": "#/$defs/hexOrNull"
+        },
+        "accent": {
+          "$ref": "#/$defs/hexOrNull"
+        },
+        "background": {
+          "$ref": "#/$defs/hex"
+        },
+        "surface": {
+          "$ref": "#/$defs/hexOrNull"
+        },
+        "textPrimary": {
+          "$ref": "#/$defs/hex"
+        },
+        "textSecondary": {
+          "$ref": "#/$defs/hexOrNull"
+        },
+        "link": {
+          "$ref": "#/$defs/hexOrNull"
+        },
+        "border": {
+          "$ref": "#/$defs/hexOrNull"
+        },
+        "logo": {
+          "$ref": "#/$defs/hexOrNull",
+          "description": "The logo's main colour."
+        },
+        "action": {
+          "$ref": "#/$defs/hexOrNull",
+          "description": "The main call-to-action button's fill."
+        },
+        "primaryMeasured": {
+          "$ref": "#/$defs/hex",
+          "description": "Only when the AI judge replaced primary: the measured value."
+        }
+      }
+    },
+    "typeStyle": {
+      "type": "object",
+      "required": [
+        "size"
+      ],
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "number"
+        },
+        "lineHeight": {
+          "type": "string"
+        },
+        "letterSpacing": {
+          "type": "string"
+        },
+        "transform": {
+          "type": "string"
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": [
+        "fontFamilies",
+        "scale"
+      ],
+      "properties": {
+        "fontFamilies": {
+          "type": "object",
+          "required": [
+            "heading",
+            "body",
+            "mono"
+          ],
+          "properties": {
+            "heading": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "mono": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "generics": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "fontSources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "examples": [
+            {
+              "heading": "google-fonts",
+              "body": "self-hosted",
+              "mono": null
+            }
+          ]
+        },
+        "stacks": {
+          "type": "object",
+          "$comment": "LOOSE: per role, the font stack as measured."
+        },
+        "fontFiles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "faceFiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "family",
+              "url"
+            ],
+            "properties": {
+              "family": {
+                "type": "string"
+              },
+              "weight": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "by": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "scale": {
+          "type": "object",
+          "description": "Roles: display, h1..h4, body (each present only when measured).",
+          "additionalProperties": {
+            "$ref": "#/$defs/typeStyle"
+          }
+        }
+      }
+    },
+    "button": {
+      "type": "object",
+      "required": [
+        "background",
+        "textColor",
+        "borderRadius",
+        "padding",
+        "fontFamily",
+        "fontSize",
+        "fontWeight",
+        "text"
+      ],
+      "properties": {
+        "background": {
+          "type": "string"
+        },
+        "backgroundImage": {
+          "type": "string"
+        },
+        "textColor": {
+          "type": "string"
+        },
+        "borderColor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "borderWidth": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "borderRadius": {
+          "type": "string"
+        },
+        "padding": {
+          "type": "string"
+        },
+        "height": {
+          "type": "string"
+        },
+        "fontFamily": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "null on static captures (declared CSS without a font on the rule)."
+        },
+        "fontSize": {
+          "type": "string"
+        },
+        "fontWeight": {
+          "type": "number"
+        },
+        "letterSpacing": {
+          "type": "string"
+        },
+        "textTransform": {
+          "type": "string"
+        },
+        "shadow": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "$comment": "LOOSE: on static captures the label is a placeholder today (Get started / Button); pending: null there."
+        }
+      }
+    },
+    "wireNode": {
+      "type": "object",
+      "description": "A node of a section's layout tree. t: leaf (text, heading, link, button, field, picture, shape), stack (rows), cols (columns), repeat (one template, several items), card (a painted box around a child), layer (overlapping back/front). x/y/w/h are page pixels.",
+      "$comment": "LOOSE: node fields beyond t/x/y/w/h (kind, text, style, paint, href, icon...) are open.",
+      "required": [
+        "t",
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "properties": {
+        "t": {
+          "enum": [
+            "leaf",
+            "stack",
+            "cols",
+            "repeat",
+            "card",
+            "layer"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        },
+        "kind": {
+          "type": "string",
+          "examples": [
+            "text",
+            "h1",
+            "h2",
+            "link",
+            "button",
+            "icon-button",
+            "input",
+            "image",
+            "icon",
+            "video",
+            "shape",
+            "badge",
+            "li",
+            "title"
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wireNode"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wireNode"
+          }
+        },
+        "child": {
+          "$ref": "#/$defs/wireNode"
+        },
+        "back": {
+          "$ref": "#/$defs/wireNode"
+        },
+        "front": {
+          "$ref": "#/$defs/wireNode"
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "kind",
+        "y",
+        "height",
+        "background"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "examples": [
+            "nav",
+            "announcement",
+            "hero",
+            "media-hero",
+            "feature-grid",
+            "split",
+            "content",
+            "logo-strip",
+            "testimonials",
+            "pricing",
+            "faq",
+            "form",
+            "cta-band",
+            "heading",
+            "decorative",
+            "footer"
+          ]
+        },
+        "y": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "background": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "backgroundImage": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "$comment": "LOOSE: {type: gradient|image, css?, colors?}"
+        },
+        "align": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contentWidth": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "paddingY": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "heading": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "$comment": "LOOSE: text, level, font, colour, accents, maxWidth"
+        },
+        "text": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "$comment": "LOOSE: sample, colour, size, maxWidth"
+        },
+        "columns": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "count"
+              ],
+              "properties": {
+                "count": {
+                  "type": "integer"
+                },
+                "gap": {
+                  "type": "number"
+                },
+                "rows": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "media": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "$comment": "LOOSE: count, largest, logos, radius, side"
+        },
+        "card": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "$comment": "LOOSE: the repeated card style"
+        },
+        "label": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "buttons": {
+          "type": "array"
+        },
+        "items": {
+          "type": "array",
+          "$comment": "LOOSE: the section's repeated items"
+        },
+        "wire": {
+          "type": "object",
+          "properties": {
+            "tree": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/wireNode"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content": {
+              "type": "object"
+            },
+            "overflow": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "backdrop": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "container",
+        "gutter",
+        "viewport",
+        "sections",
+        "header",
+        "nav",
+        "footer",
+        "bands",
+        "breakpoints"
+      ],
+      "properties": {
+        "container": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gutter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "viewport": {
+          "type": "number"
+        },
+        "textColumn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sectionPadding": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sectionBackgroundChanges": {
+          "type": "integer"
+        },
+        "imageRadius": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "motion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "breakpoints": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "fontSize": {
+              "type": "string"
+            },
+            "lineHeight": {
+              "type": "string"
+            },
+            "stack": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "nav": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "$comment": "LOOSE: background, height, sticky, links {count, items, style}, ctas, logo position"
+        },
+        "header": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Header rows, top to bottom, each with left/centre/right groups of positioned items.",
+          "items": {
+            "type": "object",
+            "required": [
+              "y",
+              "height",
+              "groups"
+            ],
+            "properties": {
+              "y": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              },
+              "background": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "border": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sticky": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "groups": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "$comment": "LOOSE: align, x, width, gap, items[{kind, x, y, width, height, text?, style?, ...}]"
+                }
+              }
+            }
+          }
+        },
+        "bands": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "required": [
+              "y",
+              "height"
+            ],
+            "properties": {
+              "y": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              },
+              "background": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "gradient": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "image": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/section"
+          }
+        },
+        "footer": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "$comment": "LOOSE: background, columns, groups [{title, links}], styles, social, newsletter"
+        },
+        "label": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "required": [
+        "type",
+        "svg",
+        "src",
+        "colors",
+        "reasons"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "svg",
+            "img"
+          ]
+        },
+        "svg": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "A standalone SVG of the logo as drawn (mark and wordmark)."
+        },
+        "src": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The image URL when the logo is not inline SVG."
+        },
+        "alt": {
+          "type": "string"
+        },
+        "width": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "height": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "x": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "y": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            [
+              "links home",
+              "in header",
+              "named logo/brand",
+              "top of page"
+            ]
+          ]
+        },
+        "score": {
+          "type": "number"
+        },
+        "anatomy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "markOnly": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "svg"
+              ],
+              "properties": {
+                "svg": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tile": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "radius": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "file": {
+          "type": "string",
+          "description": "Set by writeAll(): the logo file written next to brand.json."
+        }
+      }
+    },
+    "warning": {
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z][a-z_]*$",
+          "description": "See WARNINGS in the library (docs/api.md, Warning catalogue). Unknown codes: treat as degraded."
+        },
+        "msg": {
+          "type": "string"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "source",
+        "probeVersion",
+        "renderedScheme",
+        "lightPass",
+        "viewport",
+        "version",
+        "scrapedo"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "browser",
+            "static"
+          ]
+        },
+        "probeVersion": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": "static"
+            }
+          ]
+        },
+        "renderedScheme": {
+          "enum": [
+            "light",
+            "dark"
+          ]
+        },
+        "lightPass": {
+          "type": "boolean"
+        },
+        "viewport": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "version": {
+          "type": "string",
+          "description": "The scorer version that produced this brand."
+        },
+        "scrapedo": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "What the runner reported (named for the default runner): status, cost/credits, ms, super, waf, tries, warnings, runner.",
+          "$comment": "LOOSE: runner-specific."
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/warning"
+          }
+        },
+        "ai": {
+          "type": "object",
+          "$comment": "LOOSE: set by the optional AI judge (provider, model, usage, changed fields)."
+        }
+      }
+    }
+  }
+}

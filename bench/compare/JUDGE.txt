@@ -1,0 +1,15 @@
+Judge instructions (brand guideline extraction)
+
+Each card shows the first screen of a live homepage (US visitor, 1440x900) and, in one panel below it, the values
+brandscrape extracted from that page.
+
+For every card fill the 9 rows of judge-sheet-template.csv (site, field, tool1, note) with one grade in the tool1
+column:
+  right    - the value is the brand's (correct name, its logo, the page's colour scheme, a colour or font the brand
+             really uses for that role, a button that looks like the page's main button)
+  close    - nearly right (a shade off, a sibling font of the same family, a logo variant, a slightly wrong radius)
+  wrong    - not the brand's value for that role
+  missing  - the panel shows "none"
+Fields: Brand name, Logo, Colour scheme, Primary colour, Background colour, Text colour, Heading font, Body font,
+Primary button (judge fill, text colour and corner shape together). Use the screenshot and what you know of the brand;
+you may open the live site. Leave a cell empty only when you cannot tell (it is then not counted). Notes are optional.

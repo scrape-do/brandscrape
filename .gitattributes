@@ -1,0 +1,4 @@
+# LF in every checkout, Windows too: bench/compare/compare.py checks CHECKS.md against its sha256
+* text=auto eol=lf
+*.png binary
+*.jpg binary

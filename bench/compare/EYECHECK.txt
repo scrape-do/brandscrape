@@ -1,0 +1,21 @@
+Eye check: does preview.html show the live page's first screen?
+
+Each card shows, for one website, the live page's first screen (left, a 1440x900 browser visit from the US) and the
+first screen of preview.html (right), a page rebuilt by code from measurements of that same visit, with the site's own
+pictures and fonts loaded from the web. Grade the right image against the left one. Fill one row per card in the
+sheet (card, site, grade, note):
+
+right    A person would say the preview shows the same first screen: same header and navigation, same main heading
+         and text in about the same places, the same colours and background, the logo, the main pictures and buttons
+         where they are on the live page. Small differences are fine: a slightly different font rendering or line
+         break, a few pixels of offset, a carousel or video showing another frame, a missing small icon, a cookie or
+         chat widget the preview leaves out.
+flawed   Clearly the same page, but with a defect a person would notice at a glance: a large picture, video or
+         illustration missing (an empty or black area where the live page has one), text overlapping other text or
+         doubled, a block or widget drawn over the content, a wrong background colour for a whole band, the logo
+         missing or wrong, a section clearly misplaced or cut off.
+broken   Not a usable likeness: blank or nearly empty, an error page, a colour wash or gradient covering the content,
+         unreadable, a different page, or no preview image at all.
+
+Judge only what the images show; do not open the sites. When unsure between two grades, pick the worse one and say
+why in the note (one short phrase). Notes are optional for "right".

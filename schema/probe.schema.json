@@ -1,0 +1,578 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.scrape.do/brandscrape/probe/1.json",
+  "title": "brandscrape probe payload",
+  "description": "What the in-page probe returns (the Execute action's response): computed styles, page structure and every on-screen element, measured in the page. Versioned by `v` (an integer bumped on every change to the payload; `static` = built from HTML by the client's static fallback). score() reads v6 and later (up to the library's PROBE_VERSION) and static. This schema is contract v1 for every payload version; the probe version is the payload field `v`, the schema version is the number in $id. A complete payload has `rendered` and `meta`; a partial one (`partial: true`) means the probe threw before it measured anything and carries only its warnings, errors and timing. The internals of rendered, structure, blocks, logos and light are the scorer's input, not a public contract: they are typed loosely here (LOOSE) and change with the probe version.",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/complete"
+    },
+    {
+      "$ref": "#/$defs/partial"
+    }
+  ],
+  "$defs": {
+    "box": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[x, y, width, height] in page pixels."
+    },
+    "warning": {
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z][a-z_]*$"
+        },
+        "msg": {
+          "type": "string"
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "phase",
+        "error"
+      ],
+      "properties": {
+        "phase": {
+          "type": "string"
+        },
+        "error": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string"
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "description": "Milliseconds since the probe started at the end of each phase: content, unblock, settled, measured, light, structure, blocks, total.",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "env": {
+      "type": "object",
+      "description": "The browser the probe ran in: inner and client width/height, screen width, device pixel ratio, document.readyState, navigator.language, time zone.",
+      "properties": {
+        "iw": {
+          "type": "number"
+        },
+        "ih": {
+          "type": "number"
+        },
+        "cw": {
+          "type": "number"
+        },
+        "sw": {
+          "type": "number"
+        },
+        "dpr": {
+          "type": "number"
+        },
+        "ready": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "tz": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "partial": {
+      "type": "object",
+      "required": [
+        "v",
+        "partial",
+        "url"
+      ],
+      "properties": {
+        "v": {
+          "type": "integer",
+          "minimum": 7
+        },
+        "partial": {
+          "const": true
+        },
+        "url": {
+          "type": "string"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/warning"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/error"
+          }
+        },
+        "timing": {
+          "$ref": "#/$defs/timing"
+        },
+        "env": {
+          "$ref": "#/$defs/env"
+        },
+        "vw": {
+          "type": "number"
+        },
+        "vh": {
+          "type": "number"
+        },
+        "pageH": {
+          "type": "number"
+        }
+      }
+    },
+    "complete": {
+      "type": "object",
+      "required": [
+        "v",
+        "url",
+        "vw",
+        "vh",
+        "pageH",
+        "rendered",
+        "meta"
+      ],
+      "properties": {
+        "v": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 6
+            },
+            {
+              "const": "static"
+            }
+          ]
+        },
+        "partial": {
+          "const": false
+        },
+        "url": {
+          "type": "string",
+          "description": "location.href when measured (after redirects)."
+        },
+        "vw": {
+          "type": "number",
+          "description": "Layout width (innerWidth minus a scrollbar)."
+        },
+        "vh": {
+          "type": "number"
+        },
+        "pageH": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Full page height; null for static payloads."
+        },
+        "ms": {
+          "type": "number"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/warning"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/error"
+          },
+          "description": "Phases that threw; the rest was measured."
+        },
+        "timing": {
+          "$ref": "#/$defs/timing"
+        },
+        "env": {
+          "$ref": "#/$defs/env"
+        },
+        "fixes": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Scroll locks and inner scrollers the probe undid."
+        },
+        "overlays": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Overlays the probe hid (consent, modal, chat, dimmer)."
+        },
+        "dismissed": {
+          "type": "integer"
+        },
+        "prefersDark": {
+          "type": "boolean"
+        },
+        "darkRules": {
+          "type": "integer"
+        },
+        "darkMark": {
+          "type": "boolean"
+        },
+        "jsTheme": {
+          "type": "boolean"
+        },
+        "unreadableSheets": {
+          "type": "integer"
+        },
+        "meta": {
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "siteName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ogImage": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "themeColor": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "tileColor": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "colorScheme": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "lang": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "icons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "rel": {
+                    "type": "string"
+                  },
+                  "href": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "ld": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "rootInfo": {
+          "type": "object"
+        },
+        "rendered": {
+          "type": "object",
+          "$comment": "LOOSE: weighted histograms of computed styles ([value, weight] pairs) by zone: text, bg, border, links, svgFill, buttons, radius, shadow, spacing, fonts, paras, headings, inputs, root.",
+          "required": [
+            "text",
+            "bg",
+            "buttons",
+            "fonts"
+          ],
+          "properties": {
+            "text": {
+              "type": "object"
+            },
+            "bg": {
+              "type": "object"
+            },
+            "buttons": {
+              "type": "array"
+            },
+            "fonts": {
+              "type": "array"
+            },
+            "root": {
+              "type": "object"
+            },
+            "walked": {
+              "type": "integer"
+            }
+          }
+        },
+        "light": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "$comment": "LOOSE: the same histograms re-measured with a light colour scheme, when the page had a dark one."
+        },
+        "logos": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "$comment": "LOOSE: logo candidates with position, home link, fills, svg or src."
+        },
+        "logoGroups": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "$comment": "LOOSE: home links kept whole: parts (mark, wordmark, text, tiles) with boxes."
+        },
+        "cssVars": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "v"
+            ],
+            "properties": {
+              "v": {
+                "type": "string"
+              },
+              "c": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "CSS custom properties: raw value v and, when it is a colour, c as #rrggbb."
+        },
+        "fontFaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "family": {
+                "type": "string"
+              },
+              "src": {
+                "type": "string"
+              },
+              "file": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "weight": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "loadedFonts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fontFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sheets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hint": {
+          "type": "object",
+          "description": "Framework hints (next, nuxt, tailwind, shopify, wordpress, webflow, framer, generator...)."
+        },
+        "copy": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "h1": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "h2": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ctas": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "structure": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "$comment": "LOOSE: nav, sections (stack of top-level sections with paint, padding, heading, columns, cards), containers, footer, breakpoints, pageBg, body. null for static payloads.",
+          "properties": {
+            "sections": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "pageBg": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "blocks": {
+          "type": "object",
+          "description": "Every element really on screen (v6+). Each item has i (DOM order), tag and b (box); styles are deduplicated into `styles` and referenced by index.",
+          "required": [
+            "text",
+            "ctl",
+            "media",
+            "surf",
+            "styles"
+          ],
+          "properties": {
+            "text": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/block"
+              },
+              "description": "Text runs grouped under their block element (t = text, s = style index)."
+            },
+            "ctl": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/block"
+              },
+              "description": "Links, buttons and fields with their paint, label (t), icon, href (h)."
+            },
+            "media": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/block"
+              },
+              "description": "Pictures: img, video, canvas, iframe, inline svg, CSS background images (src, natural size, fit)."
+            },
+            "surf": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/block"
+              },
+              "description": "Painted surfaces: fill, border, radius, shadow, gradient, position."
+            },
+            "styles": {
+              "type": "array",
+              "items": {
+                "type": "array"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "v": {
+                "type": "integer",
+                "minimum": 7
+              }
+            },
+            "required": [
+              "v"
+            ]
+          },
+          "then": {
+            "required": [
+              "warnings",
+              "errors",
+              "timing",
+              "env",
+              "blocks",
+              "structure",
+              "logoGroups"
+            ]
+          }
+        }
+      ]
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "tag",
+        "b"
+      ],
+      "$comment": "LOOSE: the short keys beyond i/tag/b are paint and content fields that differ per list.",
+      "properties": {
+        "i": {
+          "type": "integer",
+          "description": "DOM order; on every block from v7 (early v6 captures lack it on text runs)."
+        },
+        "tag": {
+          "type": "string"
+        },
+        "b": {
+          "$ref": "#/$defs/box"
+        }
+      }
+    }
+  }
+}

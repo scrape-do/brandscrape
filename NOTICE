@@ -1,0 +1,18 @@
+brandscrape
+Copyright 2026 Scrape.do
+
+This product is licensed under the Apache License, Version 2.0 (LICENSE).
+
+It builds on:
+
+- node-html-parser (https://github.com/taoqf/node-html-parser), MIT License: the one runtime dependency, used to
+  read a page's HTML when no browser result comes back. It brings css-select, css-what, domhandler, domutils,
+  domelementtype, entities and nth-check (BSD 2-Clause License), dom-serializer (MIT License) and boolbase (ISC
+  License). npm installs them next to brandscrape; none of their code is copied into this repository.
+
+- The DESIGN.md format (https://github.com/google-labs-code/design.md) and the Design Tokens Format Module of the W3C
+  Design Tokens Community Group (https://www.designtokens.org/): brandscrape writes files in these formats. It
+  contains no code from either.
+
+The brandscrape name and the Scrape.do name and logos are marks of Scrape.do. They are not licensed under the Apache
+License 2.0, which grants no trademark rights (section 6).

@@ -1,0 +1,15 @@
+{
+  "//": "Consumer type test: compiles test/types/*.ts against the published types (package self-reference). npm run test:types",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2022",
+    "lib": ["es2023", "dom"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "resolveJsonModule": true
+  },
+  "include": ["./*.ts"]
+}

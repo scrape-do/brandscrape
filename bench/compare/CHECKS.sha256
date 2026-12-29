@@ -1,0 +1,7 @@
+2b1f520738af6e44c9957708627ce521a3fc5597c1970bd24f32a5d42f40e66c  CHECKS.md
+# sha256 of the checker files of this copy. compare.py refuses to grade when CHECKS.md differs from the first line.
+66df2cc3af3583ca944f86e97a57da7c34df0a169f7d422b76111a8d2400e166  compare.py
+99a58eecaa7dc9667a0aa4d25f2b80b78c2c7ff526c0b0f534ce43babf83385b  ref-page.js
+533f5d9a8ad293d310d515161a6bd0b1a36a20af0a969fe7406afdf7bf95dc08  refvisit.mjs
+3c3a55d1cb19f374ce4b75afda469b7139214b21947ce4732214a735c3d87b8c  capture.mjs
+7a2ce3cc2248c0303adf5d77404c27e147c5c1ad9148219fb1f22b59b90dd385  outputs.mjs
